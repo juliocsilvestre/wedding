@@ -103,6 +103,62 @@ body {
   line-height: 1.7;
 }
 
+.shell--narrow {
+  width: min(100% - 2rem, 38rem);
+}
+
+.login-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-form label {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgb(116 123 87 / 55%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 72%);
+  color: var(--ink);
+  font: inherit;
+}
+
+.login-form input:focus-visible,
+.login-form button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--watercolor-blue) 80%, white);
+  outline-offset: 2px;
+}
+
+.login-form button {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--olive);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.login-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-error {
+  min-height: 1.7em;
+  color: #8a3324;
+  font-weight: 700;
+}
+
 @media (max-width: 36rem) {
   .brand {
     align-items: flex-start;
