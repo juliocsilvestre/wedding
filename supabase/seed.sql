@@ -1,3 +1,12 @@
+-- A conta do casal deve ser criada primeiro pelo fluxo normal do Supabase Auth.
+-- Depois, um operador com service role deve cadastrar o único vínculo administrativo,
+-- substituindo apenas o marcador de e-mail abaixo, sem versionar UUID ou credenciais:
+--
+-- insert into public.wedding_admins (user_id)
+-- select id
+-- from auth.users
+-- where email = '<EMAIL_DA_CONTA_DO_CASAL>';
+
 with seeded_wedding as (
   insert into public.weddings (slug, title, event_date)
   values ('thaiany-julio', 'Thaiany & Julio', '2026-10-17')
