@@ -1,0 +1,126 @@
+import { z } from "zod";
+
+import type { WeddingContent } from "@/lib/wedding/types";
+
+const accessRoleSchema = z.enum([
+  "ceremonial",
+  "churchBand",
+  "dj",
+  "band1",
+  "band2",
+]);
+
+const timelineItemSchema = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    date: z.string(),
+    startsAt: z.string(),
+    endsAt: z.string(),
+    location: z.string(),
+    responsible: z.string(),
+    description: z.string(),
+    notes: z.string(),
+    audience: z.array(accessRoleSchema),
+  })
+  .refine(
+    ({ startsAt, endsAt }) =>
+      startsAt === "" || endsAt === "" || endsAt > startsAt,
+    {
+      message: "Horário final deve ser posterior ao inicial",
+      path: ["endsAt"],
+    },
+  );
+
+const musicItemSchema = z.object({
+  id: z.string(),
+  moment: z.string(),
+  title: z.string(),
+  artist: z.string(),
+  url: z.union([z.literal(""), z.url()]),
+  notes: z.string(),
+  required: z.boolean(),
+});
+
+const vendorPlanSchema = z.object({
+  name: z.string(),
+  contactName: z.string(),
+  contactPhone: z.string(),
+  schedule: z.array(timelineItemSchema),
+  music: z.array(musicItemSchema),
+  forbiddenSongs: z.array(z.string()),
+  instructions: z.string(),
+});
+
+const ceremonialProfileSchema = z.object({
+  communication: z.object({
+    emails: z.array(z.string()),
+    phones: z.array(z.string()),
+  }),
+  locations: z.string(),
+  familyNotes: z.string(),
+  procession: z.array(
+    z.object({
+      id: z.string(),
+      group: z.string(),
+      name: z.string(),
+      age: z.string(),
+      guardian: z.string(),
+      phone: z.string(),
+      email: z.string(),
+      relationship: z.string(),
+      signsAtAltar: z.boolean(),
+    }),
+  ),
+  technicalSheet: z.string(),
+  services: z.string(),
+  preCeremony: z.record(z.string(), z.union([z.string(), z.boolean()])),
+  ceremony: z.record(z.string(), z.union([z.string(), z.boolean()])),
+  reception: z.record(z.string(), z.union([z.string(), z.boolean()])),
+  party: z.record(z.string(), z.union([z.string(), z.boolean()])),
+  protocolPhotos: z.array(z.string()),
+  notes: z.string(),
+});
+
+export const weddingContentSchema: z.ZodType<WeddingContent> = z.object({
+  couple: z.object({
+    names: z.string(),
+    weddingDate: z.string(),
+    church: z.string(),
+    reception: z.string(),
+  }),
+  timeline: z.array(timelineItemSchema),
+  church: z.object({
+    music: z.array(musicItemSchema),
+    notes: z.string(),
+  }),
+  vendors: z.object({
+    churchBand: vendorPlanSchema,
+    dj: vendorPlanSchema,
+    band1: vendorPlanSchema,
+    band2: vendorPlanSchema,
+  }),
+  ceremonial: ceremonialProfileSchema,
+  contacts: z.array(
+    z.object({
+      id: z.string(),
+      role: z.string(),
+      name: z.string(),
+      phone: z.string(),
+      email: z.string(),
+      visibleTo: z.array(accessRoleSchema),
+    }),
+  ),
+  finance: z.object({
+    suppliers: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        total: z.number(),
+        paid: z.number(),
+        dueDate: z.string(),
+      }),
+    ),
+    bankNotes: z.string(),
+  }),
+});
