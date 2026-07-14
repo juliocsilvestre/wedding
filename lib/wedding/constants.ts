@@ -1,5 +1,7 @@
 import type { VendorPlan, WeddingContent } from "@/lib/wedding/types";
 
+export const WEDDING_SLUG = "thaiany-julio";
+
 const emptyVendorPlan = (name: string): VendorPlan => ({
   name,
   contactName: "",
