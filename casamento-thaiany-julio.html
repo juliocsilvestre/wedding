@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casamento Thaiany &amp; Julio — 17/10/2026</title>
+<style>
+  :root{
+    --ink:#2c2a26;
+    --muted:#7a746b;
+    --gold:#b08d57;
+    --gold-soft:#d9c4a3;
+    --bg:#faf7f2;
+    --card:#ffffff;
+    --line:#e8e0d3;
+    --green:#5a6b52;
+    --rose:#a76b6b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Georgia","Times New Roman",serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  a{color:var(--gold);text-decoration:none;}
+  h1,h2,h3{font-weight:normal;letter-spacing:.5px;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px;}
+
+  /* ---------- Capa ---------- */
+  header.hero{
+    text-align:center;
+    padding:70px 20px 50px;
+    background:linear-gradient(180deg,#f3ece0 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{
+    text-transform:uppercase;letter-spacing:4px;font-size:12px;color:var(--muted);
+  }
+  .hero h1{
+    font-size:52px;margin:12px 0 6px;color:var(--ink);
+  }
+  .hero .amp{color:var(--gold);font-style:italic;}
+  .hero .date{
+    display:inline-block;margin-top:14px;padding:8px 22px;
+    border:1px solid var(--gold-soft);border-radius:40px;
+    color:var(--gold);letter-spacing:2px;font-size:15px;
+  }
+  .hero .sub{color:var(--muted);margin-top:16px;font-size:15px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,242,.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    text-align:center;padding:10px;
+  }
+  nav a{
+    display:inline-block;margin:4px 10px;font-size:13px;
+    text-transform:uppercase;letter-spacing:1px;color:var(--muted);
+  }
+  nav a:hover{color:var(--gold);}
+
+  /* ---------- Cards / Sections ---------- */
+  section{margin-top:48px;}
+  .section-title{
+    text-align:center;margin-bottom:6px;
+  }
+  .section-title .kicker{
+    text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--gold);
+  }
+  .section-title h2{font-size:30px;margin:6px 0 2px;}
+  .section-title .place{color:var(--muted);font-size:14px;font-style:italic;}
+  .divider{
+    width:60px;height:1px;background:var(--gold-soft);margin:14px auto 26px;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:26px 30px;
+    margin-bottom:22px;
+    box-shadow:0 1px 3px rgba(0,0,0,.03);
+  }
+  .card h3{
+    font-size:19px;margin:0 0 4px;color:var(--ink);
+    border-bottom:1px solid var(--line);padding-bottom:10px;
+  }
+  .card h3 .tag{
+    float:right;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    color:#fff;background:var(--gold);padding:3px 10px;border-radius:20px;
+  }
+
+  /* Music/moment rows */
+  .rows{margin-top:14px;}
+  .row{
+    display:flex;gap:14px;align-items:baseline;
+    padding:9px 0;border-bottom:1px dotted var(--line);
+  }
+  .row:last-child{border-bottom:none;}
+  .row .label{
+    flex:0 0 200px;font-weight:bold;color:var(--ink);font-size:14px;
+  }
+  .row .value{flex:1;color:#4a463f;font-size:15px;}
+  .row .value.blank{color:#c3bcae;font-style:italic;}
+  .fill{
+    display:inline-block;min-width:100%;border-bottom:1px solid var(--line);
+    min-height:1.4em;
+  }
+
+  .note{
+    background:#f7f2e8;border-left:3px solid var(--gold-soft);
+    padding:12px 16px;border-radius:6px;margin-top:16px;
+    font-size:14px;color:var(--muted);
+  }
+
+  /* Info grid (banco / contatos) */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .field{
+    border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fdfbf7;
+  }
+  .field .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+  .field .v{font-size:16px;color:var(--ink);margin-top:3px;min-height:1.3em;}
+  .field .v.blank{color:#c3bcae;font-style:italic;}
+
+  /* Buttons */
+  .actions{text-align:center;margin:26px 0 0;}
+  .btn{
+    display:inline-block;cursor:pointer;border:1px solid var(--gold);
+    color:var(--gold);background:#fff;padding:10px 20px;border-radius:30px;
+    font-family:inherit;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    margin:4px;
+  }
+  .btn:hover{background:var(--gold);color:#fff;}
+
+  footer{
+    text-align:center;margin-top:60px;padding-top:24px;
+    border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+  }
+
+  @media (max-width:640px){
+    .hero h1{font-size:38px;}
+    .row{flex-direction:column;gap:2px;}
+    .row .label{flex:none;}
+    .grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Gerencial ---------- */
+  .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 16px;text-align:center;
+  }
+  .stat .big{font-size:34px;color:var(--gold);line-height:1.1;}
+  .stat .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:6px;}
+  .progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0 4px;}
+  .progress > span{display:block;height:100%;background:var(--gold);border-radius:20px;}
+
+  table.mgmt{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;}
+  table.mgmt th,table.mgmt td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);}
+  table.mgmt th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:normal;}
+  table.mgmt td.blank{color:#c3bcae;font-style:italic;}
+  .pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:.5px;}
+  .pill.ok{background:#e7efe1;color:var(--green);}
+  .pill.pend{background:#f7ece2;color:#b07a3c;}
+  .pill.wait{background:#f3e6e6;color:var(--rose);}
+  .check{list-style:none;padding:0;margin:6px 0 0;}
+  .check li{padding:8px 0;border-bottom:1px dotted var(--line);font-size:15px;}
+  .check li:last-child{border-bottom:none;}
+  .check .box{display:inline-block;width:16px;height:16px;border:1.5px solid var(--gold-soft);border-radius:4px;margin-right:10px;vertical-align:-2px;}
+  .check .box.done{background:var(--gold);border-color:var(--gold);position:relative;}
+  .check .box.done::after{content:"✓";color:#fff;font-size:11px;position:absolute;left:2px;top:-3px;}
+
+  @media (max-width:640px){.dash-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff;}
+    nav,.actions,.btn,.no-print{display:none !important;}
+    .card{box-shadow:none;break-inside:avoid;}
+    .vendor-print{break-before:page;}
+    header.hero{padding:30px 0;}
+    section{margin-top:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Nosso Casamento</div>
+  <h1>Thaiany <span class="amp">&amp;</span> Julio</h1>
+  <div class="date">17 · 10 · 2026</div>
+  <div class="sub">Cerimônia — Igreja do Morro da Conceição &nbsp;·&nbsp; Festa — Ballroom</div>
+  <div class="actions no-print">
+    <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#gerencial">Gerencial</a>
+  <a href="#cerimonia">Cerimônia</a>
+  <a href="#festa">Festa</a>
+  <a href="#dj">DJ da Casa</a>
+  <a href="#banda1">Banda 1</a>
+  <a href="#banda2">Banda 2</a>
+  <a href="#financeiro">Financeiro</a>
+  <a href="#contatos">Contatos</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ================= GERENCIAL ================= -->
+  <section id="gerencial">
+    <div class="section-title">
+      <div class="kicker">Painel</div>
+      <h2>Visão Gerencial</h2>
+      <div class="place">Status geral, pendências e resumo financeiro</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="dash-grid">
+      <div class="stat"><div class="big" id="countdown">—</div><div class="lbl">Dias para o grande dia</div></div>
+      <div class="stat"><div class="big">17/10</div><div class="lbl">Data · 2026</div></div>
+      <div class="stat"><div class="big">2</div><div class="lbl">Locais · Igreja + Ballroom</div></div>
+      <div class="stat"><div class="big">4</div><div class="lbl">Atrações musicais</div></div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Status dos Fornecedores <span class="tag">Acompanhamento</span></h3>
+      <table class="mgmt">
+        <thead>
+          <tr><th>Item</th><th>Responsável</th><th>Repertório</th><th>Contrato</th><th>Pagamento</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Banda da Igreja</td><td class="blank">a definir</td>
+            <td><span class="pill ok">Definido</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+          </tr>
+          <tr>
+            <td>DJ da Casa</td><td class="blank">a definir</td>
+            <td><span class="pill wait">A preencher</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+          </tr>
+          <tr>
+            <td>1ª Banda</td><td class="blank">a definir</td>
+            <td><span class="pill wait">A preencher</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+          </tr>
+          <tr>
+            <td>2ª Banda</td><td class="blank">a definir</td>
+            <td><span class="pill wait">A preencher</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+            <td><span class="pill pend">Pendente</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">Atualize as etiquetas conforme fechar cada item. <span class="pill ok">Definido</span> = ok &nbsp; <span class="pill pend">Pendente</span> = em andamento &nbsp; <span class="pill wait">A preencher</span> = falta informação.</div>
+    </div>
+
+    <div class="card">
+      <h3>💰 Resumo Financeiro</h3>
+      <table class="mgmt">
+        <thead>
+          <tr><th>Fornecedor</th><th>Valor total</th><th>Entrada paga</th><th>Saldo</th><th>Vencimento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Banda da Igreja</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">—</td></tr>
+          <tr><td>DJ da Casa</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">—</td></tr>
+          <tr><td>1ª Banda</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">—</td></tr>
+          <tr><td>2ª Banda</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">—</td></tr>
+          <tr><td>Ballroom</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">—</td></tr>
+          <tr><td><strong>TOTAL</strong></td><td class="blank">R$ —</td><td class="blank">R$ —</td><td class="blank">R$ —</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>✅ Pendências &amp; Checklist</h3>
+      <ul class="check">
+        <li><span class="box done"></span>Definir repertório da banda da igreja</li>
+        <li><span class="box"></span>Definir música da <strong>Saída dos Pais</strong> (igreja)</li>
+        <li><span class="box"></span>Enviar playlist ao DJ da casa</li>
+        <li><span class="box"></span>Enviar repertório à 1ª banda</li>
+        <li><span class="box"></span>Enviar repertório à 2ª banda</li>
+        <li><span class="box"></span>Preencher dados bancários / PIX</li>
+        <li><span class="box"></span>Confirmar contatos de todos os fornecedores</li>
+        <li><span class="box"></span>Fechar cronograma minuto a minuto do dia</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= CERIMÔNIA ================= -->
+  <section id="cerimonia">
+    <div class="section-title">
+      <div class="kicker">A Cerimônia</div>
+      <h2>Igreja do Morro da Conceição</h2>
+      <div class="place">Momentos e repertório da celebração</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🎼 Músicas da Banda da Igreja <span class="tag">Repertório</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Prelúdio</div><div class="value">A Ti Meu Deus · Perfeito Quem Te Criou · Diante do Rei</div></div>
+        <div class="row"><div class="label">Entrada dos Padrinhos</div><div class="value">Deixa Deus Sonhar em Ti · Doa a Tua Vida · Estou Aqui</div></div>
+        <div class="row"><div class="label">Entrada do Noivo</div><div class="value">Ninguém Explica Deus</div></div>
+        <div class="row"><div class="label">Entrada dos Pais · Nerice e Ernando</div><div class="value">Tua Família</div></div>
+        <div class="row"><div class="label">Entrada das Crianças</div><div class="value">Amar Como Jesus Amou</div></div>
+        <div class="row"><div class="label">Placa da Noiva</div><div class="value">Bondade de Deus</div></div>
+        <div class="row"><div class="label">Entrada da Noiva</div><div class="value">Marcha Nupcial · Ave Maria</div></div>
+        <div class="row"><div class="label">Perdão</div><div class="value">Kyrie Eleison</div></div>
+        <div class="row"><div class="label">Comunhão · Myrlla</div><div class="value">Como És Lindo</div></div>
+        <div class="row"><div class="label">Entrada das Alianças</div><div class="value">Terra Seca</div></div>
+        <div class="row"><div class="label">Rosas · entrada das tias de Thai</div><div class="value">Cheiro de Rosas (primeira parte &amp; refrão)</div></div>
+        <div class="row"><div class="label">Entrada da Sagrada Família · avó e tia de Julio</div><div class="value">A Casa é Sua</div></div>
+        <div class="row"><div class="label">Assinatura + Cumprimentos</div><div class="value">Basta Querer</div></div>
+        <div class="row"><div class="label">Beijo</div><div class="value">Farol das Estrelas</div></div>
+        <div class="row"><div class="label">Saída dos Padrinhos</div><div class="value">A Escolhida</div></div>
+        <div class="row"><div class="label">Saída dos Pais</div><div class="value blank">a definir</div></div>
+        <div class="row"><div class="label">Saída do Casal</div><div class="value">Chuva de Graças</div></div>
+      </div>
+      <div class="note">Confirmado com a lista enviada. Falta apenas definir a música da <strong>Saída dos Pais</strong>.</div>
+    </div>
+
+    <div class="card">
+      <h3>⛪ Momentos da Cerimônia <span class="tag">Roteiro</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Horário de chegada dos noivos</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Ordem do cortejo de entrada</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Leituras / leitores</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Padrinhos das alianças / arras</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Celebrante</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Observações / avisos</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FESTA ================= -->
+  <section id="festa">
+    <div class="section-title">
+      <div class="kicker">A Festa</div>
+      <h2>Ballroom</h2>
+      <div class="place">Momentos e cronograma da recepção</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🥂 Momentos da Festa <span class="tag">Roteiro</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Recepção dos convidados</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Entrada dos noivos</div><div class="value blank">música / horário</div></div>
+        <div class="row"><div class="label">Primeira dança</div><div class="value blank">música</div></div>
+        <div class="row"><div class="label">Dança com os pais</div><div class="value blank">música</div></div>
+        <div class="row"><div class="label">Valsa</div><div class="value blank">música</div></div>
+        <div class="row"><div class="label">Corte do bolo / brinde</div><div class="value blank">música / horário</div></div>
+        <div class="row"><div class="label">Abertura da pista</div><div class="value blank">música</div></div>
+        <div class="row"><div class="label">Jantar / horário do buffet</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Bem-casados / saída</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DJ ================= -->
+  <section id="dj" class="vendor-print">
+    <div class="section-title">
+      <div class="kicker">Fornecedor</div>
+      <h2>DJ da Casa</h2>
+      <div class="place">Repertório e orientações</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🎧 Músicas para o DJ <span class="tag">Playlist</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Recepção / coquetel</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Entrada dos noivos</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Pista — set 1</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Pista — set 2</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas OBRIGATÓRIAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas PROIBIDAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Encerramento</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Observações</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BANDA 1 ================= -->
+  <section id="banda1" class="vendor-print">
+    <div class="section-title">
+      <div class="kicker">Fornecedor</div>
+      <h2>1ª Banda</h2>
+      <div class="place">Repertório e orientações</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🎸 Músicas para a 1ª Banda <span class="tag">Repertório</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Nome da banda</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Momento / horário</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Repertório sugerido</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas OBRIGATÓRIAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas PROIBIDAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Observações</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BANDA 2 ================= -->
+  <section id="banda2" class="vendor-print">
+    <div class="section-title">
+      <div class="kicker">Fornecedor</div>
+      <h2>2ª Banda</h2>
+      <div class="place">Repertório e orientações</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🎺 Músicas para a 2ª Banda <span class="tag">Repertório</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">Nome da banda</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Momento / horário</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Repertório sugerido</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas OBRIGATÓRIAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Músicas PROIBIDAS</div><div class="value blank">a preencher</div></div>
+        <div class="row"><div class="label">Observações</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINANCEIRO ================= -->
+  <section id="financeiro">
+    <div class="section-title">
+      <div class="kicker">Organização</div>
+      <h2>Financeiro &amp; Ajustes</h2>
+      <div class="place">Dados bancários e pagamentos aos fornecedores</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>🏦 Informações Bancárias</h3>
+      <div class="grid">
+        <div class="field"><div class="k">Banco</div><div class="v blank">a preencher</div></div>
+        <div class="field"><div class="k">Titular</div><div class="v blank">a preencher</div></div>
+        <div class="field"><div class="k">Agência</div><div class="v blank">a preencher</div></div>
+        <div class="field"><div class="k">Conta</div><div class="v blank">a preencher</div></div>
+        <div class="field"><div class="k">Chave PIX</div><div class="v blank">a preencher</div></div>
+        <div class="field"><div class="k">CPF/CNPJ</div><div class="v blank">a preencher</div></div>
+      </div>
+      <div class="note">Preencha aqui os dados para receber presentes em dinheiro e/ou para os acertos com fornecedores.</div>
+    </div>
+
+    <div class="card">
+      <h3>💳 Ajustes com Fornecedores <span class="tag">Pagamentos</span></h3>
+      <div class="rows">
+        <div class="row"><div class="label">DJ da Casa</div><div class="value blank">valor · entrada · saldo · vencimento</div></div>
+        <div class="row"><div class="label">1ª Banda</div><div class="value blank">valor · entrada · saldo · vencimento</div></div>
+        <div class="row"><div class="label">2ª Banda</div><div class="value blank">valor · entrada · saldo · vencimento</div></div>
+        <div class="row"><div class="label">Banda da Igreja</div><div class="value blank">valor · entrada · saldo · vencimento</div></div>
+        <div class="row"><div class="label">Ballroom (espaço)</div><div class="value blank">valor · entrada · saldo · vencimento</div></div>
+        <div class="row"><div class="label">Outros</div><div class="value blank">a preencher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATOS ================= -->
+  <section id="contatos">
+    <div class="section-title">
+      <div class="kicker">Agenda</div>
+      <h2>Contatos dos Fornecedores</h2>
+      <div class="place">Para que ninguém perca informação no dia</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <div class="rows">
+        <div class="row"><div class="label">Cerimonialista</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">DJ da Casa</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">1ª Banda</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">2ª Banda</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">Banda da Igreja</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">Igreja Morro da Conceição</div><div class="value blank">contato · telefone</div></div>
+        <div class="row"><div class="label">Ballroom</div><div class="value blank">contato · telefone</div></div>
+        <div class="row"><div class="label">Foto / Vídeo</div><div class="value blank">nome · telefone</div></div>
+        <div class="row"><div class="label">Buffet</div><div class="value blank">nome · telefone</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Casamento de Thaiany &amp; Julio · 17 de outubro de 2026<br>
+    Documento central de organização — mantenha este link salvo e acessível a todos.
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var wedding = new Date(2026,9,17); // 17 out 2026 (mês 0-indexado)
+    var today = new Date();
+    var diff = Math.ceil((wedding - today)/(1000*60*60*24));
+    var el = document.getElementById('countdown');
+    if(el) el.textContent = diff > 0 ? diff : (diff === 0 ? 'Hoje!' : '—');
+  })();
+</script>
+</body>
+</html>
