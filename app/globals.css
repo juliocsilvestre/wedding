@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f8f1e5;
+  --olive: #747b57;
+  --watercolor-blue: #9fc8d9;
+  --soft-gold: #c8a75d;
+  --ink: #34352f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--ivory);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(rgb(248 241 229 / 88%), rgb(248 241 229 / 94%)),
+    url("/brand/santa-casamento.png") center top / cover fixed;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.shell {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 6rem) 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--soft-gold) 65%, transparent);
+}
+
+.brand img {
+  width: clamp(5.5rem, 18vw, 7rem);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0.75rem 2rem rgb(52 53 47 / 12%);
+}
+
+.brand h1,
+.card h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.brand h1 {
+  color: var(--olive);
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  line-height: 1;
+}
+
+.brand p {
+  margin: 0.55rem 0 0;
+  letter-spacing: 0.08em;
+}
+
+.brand__eyebrow {
+  color: var(--soft-gold);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brand--compact img {
+  width: 4rem;
+}
+
+.brand--compact h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.card {
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid rgb(200 167 93 / 38%);
+  border-radius: 1.25rem;
+  background: rgb(248 241 229 / 84%);
+  box-shadow: 0 1.25rem 3rem rgb(52 53 47 / 8%);
+  backdrop-filter: blur(0.4rem);
+}
+
+.card h2 {
+  color: var(--olive);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.card p {
+  max-width: 42rem;
+  margin: 0.75rem 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+@media (max-width: 36rem) {
+  .brand {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
