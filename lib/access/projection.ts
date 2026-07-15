@@ -21,6 +21,7 @@ export function projectContent(content: WeddingContent, role: AccessRole): Acces
       ...base,
       church: content.church,
       ceremonial: content.ceremonial,
+      churchBandVendor: content.vendors.churchBand,
     };
   }
 

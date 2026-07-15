@@ -4,7 +4,13 @@ function hasValue(value: string): boolean {
   return value.trim().length > 0;
 }
 
-export function Timeline({ items }: { items: TimelineItem[] }) {
+export function Timeline({
+  items,
+  title = "Cronograma",
+}: {
+  items: TimelineItem[];
+  title?: string;
+}) {
   const visible = items.filter(
     (item) =>
       hasValue(item.title) ||
@@ -19,24 +25,32 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
 
   return (
     <section className="public-section">
-      <h2>Cronograma</h2>
-      <ul className="timeline-list">
+      <div className="public-section__head">
+        <h2>{title}</h2>
+      </div>
+      <ol className="timeline-cards">
         {visible.map((item) => (
-          <li key={item.id} className="timeline-item">
-            <strong>{item.title}</strong>
-            {(item.startsAt || item.endsAt) && (
-              <p>
-                {item.startsAt}
-                {item.endsAt ? ` — ${item.endsAt}` : ""}
-              </p>
-            )}
-            {hasValue(item.location) && <p>{item.location}</p>}
-            {hasValue(item.responsible) && <p>Responsável: {item.responsible}</p>}
-            {hasValue(item.description) && <p>{item.description}</p>}
-            {hasValue(item.notes) && <p className="public-note">{item.notes}</p>}
+          <li key={item.id} className="timeline-card">
+            <div className="timeline-card__time">
+              {item.startsAt ? (
+                <>
+                  <span>{item.startsAt}</span>
+                  {item.endsAt ? <small>{item.endsAt}</small> : null}
+                </>
+              ) : (
+                <span>—</span>
+              )}
+            </div>
+            <div className="timeline-card__body">
+              <strong>{item.title}</strong>
+              {hasValue(item.location) && <p>{item.location}</p>}
+              {hasValue(item.responsible) && <p>Responsável: {item.responsible}</p>}
+              {hasValue(item.description) && <p>{item.description}</p>}
+              {hasValue(item.notes) && <p className="public-note">{item.notes}</p>}
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }

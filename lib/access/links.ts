@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isDevPreview } from "@/lib/supabase/config";
 import { createServerClient } from "@/lib/supabase/server";
 import { WEDDING_SLUG } from "@/lib/wedding/constants";
 import type { AccessRole } from "@/lib/wedding/types";
@@ -12,6 +13,10 @@ export type AccessLinkRecord = {
 };
 
 export async function listAccessLinks(): Promise<AccessLinkRecord[]> {
+  if (isDevPreview()) {
+    return [];
+  }
+
   const supabase = await createServerClient();
 
   const { data: wedding } = await supabase

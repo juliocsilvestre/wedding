@@ -10,32 +10,41 @@ export function CeremonialView({
 }) {
   return (
     <div className="ceremonial-view">
-      <section className="public-section">
-        <h2>Central do Cerimonial</h2>
-        {profile.locations && (
-          <div>
-            <h3>Locais</h3>
-            <p>{profile.locations}</p>
+      {(profile.locations || profile.familyNotes) && (
+        <section className="public-section card card--soft">
+          <div className="public-section__head">
+            <h2>Locais e família</h2>
           </div>
-        )}
-        {profile.familyNotes && (
-          <div>
-            <h3>Relações familiares</h3>
-            <p>{profile.familyNotes}</p>
-          </div>
-        )}
-      </section>
+          {profile.locations && (
+            <div className="info-block">
+              <h3>Locais</h3>
+              <p>{profile.locations}</p>
+            </div>
+          )}
+          {profile.familyNotes && (
+            <div className="info-block">
+              <h3>Relações familiares</h3>
+              <p>{profile.familyNotes}</p>
+            </div>
+          )}
+        </section>
+      )}
 
       {profile.procession.length > 0 && (
-        <section className="public-section">
-          <h3>Cortejo e família</h3>
-          <ul>
+        <section className="public-section card card--soft">
+          <div className="public-section__head">
+            <h2>Cortejo</h2>
+          </div>
+          <ul className="procession-grid">
             {profile.procession.map((member) => (
-              <li key={member.id}>
-                <strong>{member.name}</strong> — {member.group}
-                {member.relationship ? ` (${member.relationship})` : ""}
-                {member.phone ? ` · ${member.phone}` : ""}
-                {member.signsAtAltar ? " · Assina no altar" : ""}
+              <li key={member.id} className="procession-card">
+                <strong>{member.name}</strong>
+                <span>{member.group}</span>
+                <p>
+                  {[member.relationship, member.phone, member.signsAtAltar ? "Assina no altar" : ""]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
               </li>
             ))}
           </ul>
@@ -49,24 +58,28 @@ export function CeremonialView({
         if (filled.length === 0) return null;
 
         return (
-          <section key={sectionKey} className="public-section">
-            <h3>{section.title}</h3>
-            <ul>
+          <section key={sectionKey} className="public-section card card--soft">
+            <div className="public-section__head">
+              <h2>{section.title}</h2>
+            </div>
+            <dl className="qa-list">
               {filled.map((field) => (
-                <li key={field.key}>
-                  <strong>{field.label}</strong>
-                  <p>{answers[field.key]}</p>
-                </li>
+                <div key={field.key} className="qa-item">
+                  <dt>{field.label}</dt>
+                  <dd>{answers[field.key]}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </section>
         );
       })}
 
       {profile.protocolPhotos.length > 0 && (
-        <section className="public-section">
-          <h3>Fotos protocolares</h3>
-          <ul>
+        <section className="public-section card card--soft">
+          <div className="public-section__head">
+            <h2>Fotos protocolares</h2>
+          </div>
+          <ul className="tag-list">
             {profile.protocolPhotos.map((photo) => (
               <li key={photo}>{photo}</li>
             ))}
@@ -75,15 +88,23 @@ export function CeremonialView({
       )}
 
       {timeline.length > 0 && (
-        <section className="public-section">
-          <h3>Cronograma completo do dia</h3>
-          <ul>
+        <section className="public-section card card--soft">
+          <div className="public-section__head">
+            <h2>Cronograma completo</h2>
+          </div>
+          <ol className="timeline-cards timeline-cards--compact">
             {timeline.map((item) => (
-              <li key={item.id}>
-                {item.startsAt} — {item.title} ({item.location})
+              <li key={item.id} className="timeline-card timeline-card--compact">
+                <div className="timeline-card__time">
+                  <span>{item.startsAt || "—"}</span>
+                </div>
+                <div className="timeline-card__body">
+                  <strong>{item.title}</strong>
+                  {item.location && <p>{item.location}</p>}
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
     </div>

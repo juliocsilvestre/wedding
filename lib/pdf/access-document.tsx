@@ -1,46 +1,37 @@
-import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Page, View } from "@react-pdf/renderer";
 
 import type { AccessProjection } from "@/lib/access/types";
-
-const styles = StyleSheet.create({
-  page: {
-    padding: 40,
-    fontSize: 11,
-    fontFamily: "Helvetica",
-    color: "#34352f",
-    backgroundColor: "#f8f1e5",
-  },
-  title: {
-    fontSize: 22,
-    color: "#747b57",
-    marginBottom: 6,
-  },
-  subtitle: {
-    fontSize: 12,
-    marginBottom: 16,
-    color: "#747b57",
-  },
-  section: {
-    marginBottom: 14,
-  },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: 700,
-    marginBottom: 6,
-    color: "#747b57",
-  },
-  row: {
-    marginBottom: 4,
-  },
-});
+import { formatWeddingDate, PdfFooter, PdfHeader } from "@/lib/pdf/components";
+import {
+  CeremonialSection,
+  ChurchSection,
+  ContactsSection,
+  CoupleOverview,
+  TimelineSection,
+  VendorSection,
+} from "@/lib/pdf/sections";
+import { pdfStyles as s } from "@/lib/pdf/theme";
 
 const ROLE_LABELS: Record<AccessProjection["role"], string> = {
   ceremonial: "Cerimonialista",
   churchBand: "Banda da Igreja",
-  dj: "DJ da Casa",
-  band1: "1ª Banda",
-  band2: "2ª Banda",
+  dj: "DJ",
+  band1: "Banda",
+  band2: "Banda",
 };
+
+function getDocumentBadge(projection: AccessProjection) {
+  if (projection.vendor?.name) return projection.vendor.name;
+  if (projection.role === "ceremonial") return "Cerimonial";
+  return ROLE_LABELS[projection.role];
+}
+
+function getDocumentEyebrow(projection: AccessProjection) {
+  if (projection.ceremonial) return "Central do Cerimonial";
+  if (projection.vendor) return "Briefing da equipe";
+  if (projection.contacts.length > 0 && projection.timeline.length === 0) return "Contatos";
+  return "Cronograma operacional";
+}
 
 export function AccessDocument({
   projection,
@@ -49,88 +40,77 @@ export function AccessDocument({
   projection: AccessProjection;
   generatedAt: Date;
 }) {
+  const isCeremonial = Boolean(projection.ceremonial);
+  const isChurchBand = projection.role === "churchBand";
+  const isVendor =
+    projection.vendor && projection.role !== "churchBand" && projection.role !== "ceremonial";
+  const isContactsOnly =
+    projection.contacts.length > 0 &&
+    projection.timeline.length === 0 &&
+    !projection.ceremonial &&
+    !projection.vendor &&
+    !projection.church;
+  const isTimelineOnly =
+    projection.timeline.length > 0 &&
+    !projection.ceremonial &&
+    !projection.vendor &&
+    !projection.church &&
+    projection.contacts.length === 0;
+
   return (
-    <Document>
-      <Page size="A4" style={styles.page}>
-        <Text style={styles.title}>{projection.couple.names}</Text>
-        <Text style={styles.subtitle}>
-          {ROLE_LABELS[projection.role]} ·{" "}
-          {new Date(projection.couple.weddingDate).toLocaleDateString("pt-BR")} · Gerado em{" "}
-          {generatedAt.toLocaleString("pt-BR")}
-        </Text>
+    <Document
+      title={`${projection.couple.names} — ${getDocumentBadge(projection)}`}
+      author="Thaiany & Julio"
+      subject="Briefing operacional do casamento"
+    >
+      <Page size="A4" style={s.page} wrap>
+        <PdfHeader
+          eyebrow={getDocumentEyebrow(projection)}
+          title={projection.couple.names}
+          meta={formatWeddingDate(projection.couple.weddingDate)}
+          badge={getDocumentBadge(projection)}
+        />
+        <PdfFooter generatedAt={generatedAt} />
 
-        {projection.timeline.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Cronograma</Text>
-            {projection.timeline.map((item) => (
-              <Text key={item.id} style={styles.row}>
-                {item.startsAt}
-                {item.endsAt ? `-${item.endsAt}` : ""} · {item.title} · {item.location}
-              </Text>
-            ))}
-          </View>
-        )}
+        <View style={s.content}>
+          {!isContactsOnly && <CoupleOverview projection={projection} />}
 
-        {projection.church && projection.church.music.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Músicas da igreja</Text>
-            {projection.church.music.map((music) => (
-              <Text key={music.id} style={styles.row}>
-                {music.moment}: {music.title}
-                {music.artist ? ` — ${music.artist}` : ""}
-              </Text>
-            ))}
-          </View>
-        )}
+          {(isTimelineOnly || projection.timeline.length > 0) && !isCeremonial && (
+            <TimelineSection items={projection.timeline} />
+          )}
 
-        {projection.vendor && (
-          <>
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{projection.vendor.name}</Text>
-              {projection.vendor.instructions ? (
-                <Text style={styles.row}>{projection.vendor.instructions}</Text>
-              ) : null}
-            </View>
-            {projection.vendor.music.length > 0 && (
-              <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Repertório</Text>
-                {projection.vendor.music.map((music) => (
-                  <Text key={music.id} style={styles.row}>
-                    {music.moment}: {music.title}
-                    {music.artist ? ` — ${music.artist}` : ""}
-                  </Text>
-                ))}
-              </View>
-            )}
-          </>
-        )}
+          {isCeremonial && (
+            <>
+              <TimelineSection
+                items={projection.timeline}
+                title="Cronograma completo"
+                subtitle="Visão geral do dia"
+              />
+              {projection.church && <ChurchSection projection={projection} />}
+              <CeremonialSection profile={projection.ceremonial!} />
+              <ContactsSection projection={projection} />
+            </>
+          )}
 
-        {projection.ceremonial && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Central do Cerimonial</Text>
-            {projection.ceremonial.locations ? (
-              <Text style={styles.row}>Locais: {projection.ceremonial.locations}</Text>
-            ) : null}
-            {projection.ceremonial.procession.map((member) => (
-              <Text key={member.id} style={styles.row}>
-                {member.name} — {member.group}
-                {member.phone ? ` · ${member.phone}` : ""}
-              </Text>
-            ))}
-          </View>
-        )}
+          {isChurchBand && <ChurchSection projection={projection} />}
 
-        {projection.contacts.length > 0 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Contatos</Text>
-            {projection.contacts.map((contact) => (
-              <Text key={contact.id} style={styles.row}>
-                {contact.role}: {contact.name}
-                {contact.phone ? ` · ${contact.phone}` : ""}
-              </Text>
-            ))}
-          </View>
-        )}
+          {isVendor && (
+            <>
+              <VendorSection projection={projection} />
+            </>
+          )}
+
+          {!isCeremonial && !isChurchBand && !isVendor && (
+            <>
+              {projection.church && !isTimelineOnly && (
+                <ChurchSection projection={projection} />
+              )}
+              <ContactsSection projection={projection} />
+            </>
+          )}
+
+          {isContactsOnly && <ContactsSection projection={projection} />}
+        </View>
       </Page>
     </Document>
   );

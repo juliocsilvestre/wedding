@@ -1,13 +1,17 @@
+import { Download } from "lucide-react";
+
 import { CeremonialView } from "@/components/public/ceremonial-view";
 import { Timeline } from "@/components/public/timeline";
+import { BrandHeader } from "@/components/ui/brand-header";
 import type { AccessProjection } from "@/lib/access/types";
+import { formatWeddingDate } from "@/lib/wedding/format-date";
 
 const ROLE_LABELS: Record<AccessProjection["role"], string> = {
   ceremonial: "Cerimonialista",
   churchBand: "Banda da Igreja",
-  dj: "DJ da Casa",
-  band1: "1ª Banda",
-  band2: "2ª Banda",
+  dj: "DJ",
+  band1: "Banda",
+  band2: "Banda",
 };
 
 function MusicList({
@@ -23,17 +27,19 @@ function MusicList({
 
   return (
     <section className="public-section">
-      <h2>{title}</h2>
-      <ul className="music-list">
+      <div className="public-section__head">
+        <h2>{title}</h2>
+      </div>
+      <ul className="music-grid">
         {visible.map((item) => (
-          <li key={item.id}>
-            <strong>{item.moment}</strong>
-            <p>
+          <li key={item.id} className="music-card">
+            {item.moment && <span className="music-card__moment">{item.moment}</span>}
+            <strong className="music-card__title">
               {item.title}
-              {item.artist ? ` — ${item.artist}` : ""}
-            </p>
+              {item.artist ? ` · ${item.artist}` : ""}
+            </strong>
             {item.url && (
-              <a href={item.url} target="_blank" rel="noreferrer">
+              <a href={item.url} target="_blank" rel="noreferrer" className="music-card__link">
                 Ouvir referência
               </a>
             )}
@@ -52,59 +58,80 @@ export function AccessView({
   projection: AccessProjection;
   token: string;
 }) {
+  const roleLabel =
+    projection.vendor?.name ||
+    (projection.role === "ceremonial" ? ROLE_LABELS.ceremonial : ROLE_LABELS[projection.role]);
+
   return (
     <div className="public-view">
-      <header className="public-header">
-        <p className="brand__eyebrow">{ROLE_LABELS[projection.role]}</p>
-        <h1>{projection.couple.names}</h1>
-        <p>{new Date(projection.couple.weddingDate).toLocaleDateString("pt-BR")}</p>
-        <a className="admin-button" href={`/acesso/${token}/pdf`}>
+      <div className="access-hero card">
+        <BrandHeader
+          compact
+          centered
+          eyebrow={roleLabel}
+          subtitle={formatWeddingDate(projection.couple.weddingDate)}
+        />
+        <a className="admin-button access-hero__pdf" href={`/acesso/${token}/pdf`} download>
+          <Download size={18} aria-hidden="true" />
           Baixar PDF
         </a>
-      </header>
+      </div>
 
-      <Timeline items={projection.timeline} />
+      <div className="public-stack">
+        <Timeline items={projection.timeline} />
 
-      {projection.church && (
-        <MusicList title="Cerimônia — Igreja" music={projection.church.music} />
-      )}
+        {projection.church && (
+          <MusicList title="Cerimônia — Igreja" music={projection.church.music} />
+        )}
 
-      {projection.vendor && (
-        <>
-          <section className="public-section">
-            <h2>{projection.vendor.name}</h2>
-            {projection.vendor.contactName && <p>Contato: {projection.vendor.contactName}</p>}
-            {projection.vendor.contactPhone && <p>Telefone: {projection.vendor.contactPhone}</p>}
-            {projection.vendor.instructions && (
-              <p className="public-note">{projection.vendor.instructions}</p>
+        {projection.vendor && (
+          <>
+            {(projection.vendor.instructions ||
+              projection.vendor.contactName ||
+              projection.vendor.contactPhone) && (
+              <section className="public-section card card--soft">
+                <div className="public-section__head">
+                  <h2>{projection.vendor.name}</h2>
+                </div>
+                {projection.vendor.contactName && (
+                  <p className="public-detail">Contato: {projection.vendor.contactName}</p>
+                )}
+                {projection.vendor.contactPhone && (
+                  <p className="public-detail">Telefone: {projection.vendor.contactPhone}</p>
+                )}
+                {projection.vendor.instructions && (
+                  <p className="public-note">{projection.vendor.instructions}</p>
+                )}
+              </section>
             )}
+            <Timeline items={projection.vendor.schedule} title="Horários" />
+            <MusicList title="Repertório" music={projection.vendor.music} />
+          </>
+        )}
+
+        {projection.ceremonial && (
+          <CeremonialView profile={projection.ceremonial} timeline={projection.timeline} />
+        )}
+
+        {projection.contacts.length > 0 && (
+          <section className="public-section card card--soft">
+            <div className="public-section__head">
+              <h2>Contatos úteis</h2>
+            </div>
+            <ul className="contact-grid">
+              {projection.contacts.map((contact) => (
+                <li key={contact.id} className="contact-card">
+                  <span className="contact-card__role">{contact.role}</span>
+                  <strong>{contact.name}</strong>
+                  <p>
+                    {[contact.phone, contact.email].filter(Boolean).join(" · ")}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </section>
-          <Timeline items={projection.vendor.schedule} />
-          <MusicList title="Repertório" music={projection.vendor.music} />
-        </>
-      )}
-
-      {projection.ceremonial && (
-        <CeremonialView profile={projection.ceremonial} timeline={projection.timeline} />
-      )}
-
-      {projection.contacts.length > 0 && (
-        <section className="public-section">
-          <h2>Contatos úteis</h2>
-          <ul className="contact-list">
-            {projection.contacts.map((contact) => (
-              <li key={contact.id}>
-                <strong>{contact.role}</strong>
-                <p>
-                  {contact.name}
-                  {contact.phone ? ` · ${contact.phone}` : ""}
-                  {contact.email ? ` · ${contact.email}` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        )}
+      </div>
     </div>
   );
 }

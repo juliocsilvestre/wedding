@@ -20,15 +20,28 @@ type EditorFormProps = {
 const TABS = [
   { id: "resumo", label: "Resumo" },
   { id: "cronograma", label: "Cronograma" },
-  { id: "igreja", label: "Igreja" },
-  { id: "dj", label: "DJ" },
-  { id: "band1", label: "Banda 1" },
-  { id: "band2", label: "Banda 2" },
+  { id: "igreja", label: "Igreja", vendorKey: "churchBand" as const },
+  { id: "dj", label: "DJ", vendorKey: "dj" as const },
+  { id: "band1", label: "Banda 1", vendorKey: "band1" as const },
+  { id: "band2", label: "Banda 2", vendorKey: "band2" as const },
   { id: "cerimonial", label: "Cerimonial" },
   { id: "contatos", label: "Contatos" },
-  { id: "financeiro", label: "Financeiro" },
   { id: "links", label: "Links" },
 ] as const;
+
+function getTabLabel(
+  tab: (typeof TABS)[number],
+  content: WeddingContent,
+): string {
+  if ("vendorKey" in tab && tab.vendorKey) {
+    const name = content.vendors[tab.vendorKey]?.name?.trim();
+    if (name) {
+      return name;
+    }
+  }
+
+  return tab.label;
+}
 
 export function EditorForm({
   initialContent,
@@ -70,14 +83,15 @@ export function EditorForm({
             className={activeTab === tab.id ? "admin-tab admin-tab--active" : "admin-tab"}
             onClick={() => setActiveTab(tab.id)}
           >
-            {tab.label}
+            {getTabLabel(tab, content)}
           </button>
         ))}
       </nav>
 
       {activeTab === "resumo" && (
         <section className="admin-section">
-          <h2>Visão geral</h2>
+          <h2 className="section-title">Visão geral</h2>
+          <p className="section-subtitle">Resumo do planejamento do casamento</p>
           <div className="admin-stats">
             <div className="admin-stat">
               <strong>{progress.timeline}</strong>
@@ -114,7 +128,11 @@ export function EditorForm({
         <button type="button" className="admin-button" disabled={isSaving} onClick={handleSave}>
           {isSaving ? "Salvando..." : "Salvar alterações"}
         </button>
-        <p className="form-error" role="alert" aria-live="polite">
+        <p
+          className={`form-message ${error ? "form-message--error" : success ? "form-message--success" : ""}`}
+          role="alert"
+          aria-live="polite"
+        >
           {error ?? success ?? ""}
         </p>
       </div>

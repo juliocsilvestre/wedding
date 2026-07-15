@@ -1,10 +1,21 @@
 "use client";
 
 import { CeremonialEditor } from "@/components/admin/ceremonial-editor";
+import { ItemListEditor } from "@/components/admin/item-list-editor";
 import { LinkManager } from "@/components/admin/link-manager";
-import { createId } from "@/lib/wedding/id";
+import { ModuleToolbar } from "@/components/admin/module-toolbar";
+import { Field, Input, TextArea } from "@/components/ui/field";
+import type { AdminPdfModule } from "@/lib/access/admin-projection";
 import type { AccessLinkRecord } from "@/lib/access/links";
-import type { AccessRole, MusicItem, TimelineItem, VendorKey, WeddingContent } from "@/lib/wedding/types";
+import { createId } from "@/lib/wedding/id";
+import type {
+  AccessRole,
+  MusicItem,
+  TimelineItem,
+  VendorKey,
+  VendorPlan,
+  WeddingContent,
+} from "@/lib/wedding/types";
 
 type ModuleEditorProps = {
   activeTab: string;
@@ -14,6 +25,121 @@ type ModuleEditorProps = {
 };
 
 const ALL_ROLES: AccessRole[] = ["ceremonial", "churchBand", "dj", "band1", "band2"];
+
+const ROLE_LABELS: Record<AccessRole, string> = {
+  ceremonial: "Cerimonial",
+  churchBand: "Igreja",
+  dj: "DJ",
+  band1: "Banda 1",
+  band2: "Banda 2",
+};
+
+function vendorPdfModule(vendorKey: VendorKey): AdminPdfModule {
+  return vendorKey === "churchBand" ? "igreja" : vendorKey;
+}
+
+function updateVendor(
+  content: WeddingContent,
+  vendorKey: VendorKey,
+  patch: Partial<VendorPlan>,
+): WeddingContent {
+  return {
+    ...content,
+    vendors: {
+      ...content.vendors,
+      [vendorKey]: { ...content.vendors[vendorKey], ...patch },
+    },
+  };
+}
+
+function VendorProfileCard({
+  vendor,
+  vendorKey,
+  content,
+  onChange,
+  nameLabel = "Nome da atração",
+  namePlaceholder = "Ex.: DJ João, Banda XYZ",
+}: {
+  vendor: VendorPlan;
+  vendorKey: VendorKey;
+  content: WeddingContent;
+  onChange: (content: WeddingContent) => void;
+  nameLabel?: string;
+  namePlaceholder?: string;
+}) {
+  return (
+    <div className="admin-panel-card">
+      <ModuleToolbar
+        module={vendorPdfModule(vendorKey)}
+        content={content}
+        titleSlot={
+          <Field label={nameLabel} className="vendor-header__title">
+            <Input
+              className="input--prominent"
+              value={vendor.name}
+              placeholder={namePlaceholder}
+              onChange={(event) =>
+                onChange(updateVendor(content, vendorKey, { name: event.target.value }))
+              }
+            />
+          </Field>
+        }
+      />
+      <div className="admin-form">
+        <div className="admin-form__row admin-form__row--2">
+          <Field label="Nome do contato">
+            <Input
+              value={vendor.contactName}
+              onChange={(event) =>
+                onChange(updateVendor(content, vendorKey, { contactName: event.target.value }))
+              }
+            />
+          </Field>
+          <Field label="Telefone">
+            <Input
+              value={vendor.contactPhone}
+              onChange={(event) =>
+                onChange(updateVendor(content, vendorKey, { contactPhone: event.target.value }))
+              }
+            />
+          </Field>
+        </div>
+        <Field label="Instruções">
+          <TextArea
+            rows={5}
+            value={vendor.instructions}
+            placeholder="Orientações gerais para esta atração"
+            onChange={(event) =>
+              onChange(updateVendor(content, vendorKey, { instructions: event.target.value }))
+            }
+          />
+        </Field>
+      </div>
+    </div>
+  );
+}
+
+function isMusicEmpty(item: MusicItem) {
+  return (
+    !item.moment.trim() &&
+    !item.title.trim() &&
+    !item.artist.trim() &&
+    !item.url.trim() &&
+    !item.notes.trim()
+  );
+}
+
+function isTimelineEmpty(item: TimelineItem) {
+  return (
+    !item.title.trim() &&
+    !item.startsAt.trim() &&
+    !item.endsAt.trim() &&
+    !item.location.trim() &&
+    !item.responsible.trim() &&
+    !item.description.trim() &&
+    !item.notes.trim()
+  );
+}
 
 function MusicEditor({
   label,
@@ -26,94 +152,79 @@ function MusicEditor({
 }) {
   return (
     <section className="admin-section">
-      <h3>{label}</h3>
-      {items.map((item, index) => (
-        <div key={item.id} className="admin-row">
-          <label>
-            Momento
-            <input
-              value={item.moment}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, moment: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Música
-            <input
-              value={item.title}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, title: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Artista
-            <input
-              value={item.artist}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, artist: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Link
-            <input
-              type="url"
-              value={item.url}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, url: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Observações
-            <input
-              value={item.notes}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, notes: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <button
-            type="button"
-            className="admin-button admin-button--ghost"
-            onClick={() => onChange(items.filter((_, i) => i !== index))}
-          >
-            Remover
-          </button>
-        </div>
-      ))}
-      <button
-        type="button"
-        className="admin-button admin-button--ghost"
-        onClick={() =>
-          onChange([
-            ...items,
-            {
-              id: createId("music"),
-              moment: "",
-              title: "",
-              artist: "",
-              url: "",
-              notes: "",
-              required: false,
-            },
-          ])
+      <h3 className="section-title">{label}</h3>
+      <ItemListEditor
+        items={items}
+        onChange={onChange}
+        addLabel="Adicionar música"
+        emptyMessage="Nenhuma música cadastrada."
+        createItem={() => ({
+          id: createId("music"),
+          moment: "",
+          title: "",
+          artist: "",
+          url: "",
+          notes: "",
+          required: false,
+        })}
+        isEmpty={isMusicEmpty}
+        getTitle={(item) => item.title || item.moment || "Música sem título"}
+        getSubtitle={(item) =>
+          [item.moment, item.artist, item.notes].filter(Boolean).join(" · ")
         }
-      >
-        Adicionar música
-      </button>
+        renderForm={({ item, update, onClose, onRemove }) => (
+          <div className="admin-form">
+            <Field label="Momento">
+              <Input
+                value={item.moment}
+                placeholder="Entrada, primeira dança..."
+                onChange={(event) => update({ moment: event.target.value })}
+              />
+            </Field>
+            <div className="admin-form__row admin-form__row--2">
+              <Field label="Música">
+                <Input
+                  value={item.title}
+                  onChange={(event) => update({ title: event.target.value })}
+                />
+              </Field>
+              <Field label="Artista">
+                <Input
+                  value={item.artist}
+                  onChange={(event) => update({ artist: event.target.value })}
+                />
+              </Field>
+            </div>
+            <Field label="Link">
+              <Input
+                type="url"
+                value={item.url}
+                placeholder="https://"
+                onChange={(event) => update({ url: event.target.value })}
+              />
+            </Field>
+            <Field label="Observações">
+              <TextArea
+                rows={2}
+                value={item.notes}
+                onChange={(event) => update({ notes: event.target.value })}
+              />
+            </Field>
+            <div className="admin-block__actions">
+              <button
+                type="button"
+                className="admin-button admin-button--sm admin-button--ghost"
+                onClick={onRemove}
+              >
+                Remover
+              </button>
+              <button type="button" className="admin-button admin-button--sm" onClick={onClose}>
+                Concluir
+              </button>
+            </div>
+          </div>
+        )}
+      />
     </section>
   );
 }
@@ -122,159 +233,149 @@ function TimelineEditor({
   items,
   onChange,
   defaultDate,
+  content,
+  showToolbar = true,
+  sectionTitle = "Horários",
 }: {
   items: TimelineItem[];
   onChange: (items: TimelineItem[]) => void;
   defaultDate: string;
+  content: WeddingContent;
+  showToolbar?: boolean;
+  sectionTitle?: string;
 }) {
   return (
     <section className="admin-section">
-      <h3>Cronograma</h3>
-      {items.map((item, index) => (
-        <div key={item.id} className="admin-row">
-          <label>
-            Título
-            <input
-              value={item.title}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, title: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Data
-            <input
-              type="date"
-              value={item.date}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, date: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Início
-            <input
-              type="time"
-              value={item.startsAt}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, startsAt: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Fim
-            <input
-              type="time"
-              value={item.endsAt}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, endsAt: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Local
-            <input
-              value={item.location}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, location: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Responsável
-            <input
-              value={item.responsible}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, responsible: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Descrição
-            <input
-              value={item.description}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, description: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <label>
-            Observações
-            <input
-              value={item.notes}
-              onChange={(event) => {
-                const next = [...items];
-                next[index] = { ...item, notes: event.target.value };
-                onChange(next);
-              }}
-            />
-          </label>
-          <fieldset className="admin-fieldset">
-            <legend>Visível para</legend>
-            {ALL_ROLES.map((role) => (
-              <label key={role} className="admin-checkbox">
-                <input
-                  type="checkbox"
-                  checked={item.audience.includes(role)}
-                  onChange={(event) => {
-                    const next = [...items];
-                    const audience = event.target.checked
-                      ? [...item.audience, role]
-                      : item.audience.filter((value) => value !== role);
-                    next[index] = { ...item, audience };
-                    onChange(next);
-                  }}
-                />
-                {role}
-              </label>
-            ))}
-          </fieldset>
-          <button
-            type="button"
-            className="admin-button admin-button--ghost"
-            onClick={() => onChange(items.filter((_, i) => i !== index))}
-          >
-            Remover
-          </button>
-        </div>
-      ))}
-      <button
-        type="button"
-        className="admin-button admin-button--ghost"
-        onClick={() =>
-          onChange([
-            ...items,
-            {
-              id: createId("timeline"),
-              title: "",
-              date: defaultDate,
-              startsAt: "",
-              endsAt: "",
-              location: "",
-              responsible: "",
-              description: "",
-              notes: "",
-              audience: ["ceremonial"],
-            },
-          ])
+      {showToolbar ? (
+        <ModuleToolbar
+          title="Cronograma"
+          subtitle="Ordem dos eventos do casamento"
+          module="cronograma"
+          content={content}
+        />
+      ) : (
+        <h3 className="section-title">{sectionTitle}</h3>
+      )}
+      <ItemListEditor
+        items={items}
+        onChange={onChange}
+        addLabel="Adicionar ponto"
+        emptyMessage="Nenhum horário cadastrado."
+        createItem={() => ({
+          id: createId("timeline"),
+          title: "",
+          date: defaultDate,
+          startsAt: "",
+          endsAt: "",
+          location: "",
+          responsible: "",
+          description: "",
+          notes: "",
+          audience: ["ceremonial"] as AccessRole[],
+        })}
+        isEmpty={isTimelineEmpty}
+        getTitle={(item) => item.title || "Ponto sem título"}
+        getSubtitle={(item) =>
+          [
+            item.startsAt && (item.endsAt ? `${item.startsAt}-${item.endsAt}` : item.startsAt),
+            item.location,
+            item.responsible,
+          ]
+            .filter(Boolean)
+            .join(" · ")
         }
-      >
-        Adicionar ponto
-      </button>
+        renderForm={({ item, update, onClose, onRemove }) => (
+          <div className="admin-form">
+            <Field label="Título">
+              <Input
+                value={item.title}
+                onChange={(event) => update({ title: event.target.value })}
+              />
+            </Field>
+            <div className="admin-form__row admin-form__row--3">
+              <Field label="Data">
+                <Input
+                  type="date"
+                  value={item.date}
+                  onChange={(event) => update({ date: event.target.value })}
+                />
+              </Field>
+              <Field label="Início">
+                <Input
+                  type="time"
+                  value={item.startsAt}
+                  onChange={(event) => update({ startsAt: event.target.value })}
+                />
+              </Field>
+              <Field label="Fim">
+                <Input
+                  type="time"
+                  value={item.endsAt}
+                  onChange={(event) => update({ endsAt: event.target.value })}
+                />
+              </Field>
+            </div>
+            <div className="admin-form__row admin-form__row--2">
+              <Field label="Local">
+                <Input
+                  value={item.location}
+                  onChange={(event) => update({ location: event.target.value })}
+                />
+              </Field>
+              <Field label="Responsável">
+                <Input
+                  value={item.responsible}
+                  onChange={(event) => update({ responsible: event.target.value })}
+                />
+              </Field>
+            </div>
+            <Field label="Descrição">
+              <TextArea
+                rows={3}
+                value={item.description}
+                onChange={(event) => update({ description: event.target.value })}
+              />
+            </Field>
+            <Field label="Observações">
+              <TextArea
+                rows={2}
+                value={item.notes}
+                onChange={(event) => update({ notes: event.target.value })}
+              />
+            </Field>
+            <fieldset className="admin-fieldset">
+              <legend>Visível para</legend>
+              {ALL_ROLES.map((role) => (
+                <label key={role} className="admin-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={item.audience.includes(role)}
+                    onChange={(event) => {
+                      const audience = event.target.checked
+                        ? [...item.audience, role]
+                        : item.audience.filter((value) => value !== role);
+                      update({ audience });
+                    }}
+                  />
+                  {ROLE_LABELS[role]}
+                </label>
+              ))}
+            </fieldset>
+            <div className="admin-block__actions">
+              <button
+                type="button"
+                className="admin-button admin-button--sm admin-button--ghost"
+                onClick={onRemove}
+              >
+                Remover
+              </button>
+              <button type="button" className="admin-button admin-button--sm" onClick={onClose}>
+                Concluir
+              </button>
+            </div>
+          </div>
+        )}
+      />
     </section>
   );
 }
@@ -293,56 +394,19 @@ function VendorEditor({
   return (
     <>
       <section className="admin-section">
-        <h3>{vendor.name}</h3>
-        <label>
-          Contato
-          <input
-            value={vendor.contactName}
-            onChange={(event) =>
-              onChange({
-                ...content,
-                vendors: {
-                  ...content.vendors,
-                  [vendorKey]: { ...vendor, contactName: event.target.value },
-                },
-              })
-            }
-          />
-        </label>
-        <label>
-          Telefone
-          <input
-            value={vendor.contactPhone}
-            onChange={(event) =>
-              onChange({
-                ...content,
-                vendors: {
-                  ...content.vendors,
-                  [vendorKey]: { ...vendor, contactPhone: event.target.value },
-                },
-              })
-            }
-          />
-        </label>
-        <label>
-          Instruções
-          <textarea
-            value={vendor.instructions}
-            onChange={(event) =>
-              onChange({
-                ...content,
-                vendors: {
-                  ...content.vendors,
-                  [vendorKey]: { ...vendor, instructions: event.target.value },
-                },
-              })
-            }
-          />
-        </label>
+        <VendorProfileCard
+          vendor={vendor}
+          vendorKey={vendorKey}
+          content={content}
+          onChange={onChange}
+        />
       </section>
       <TimelineEditor
         items={vendor.schedule}
         defaultDate={content.couple.weddingDate}
+        content={content}
+        showToolbar={false}
+        sectionTitle="Horários da atração"
         onChange={(schedule) =>
           onChange({
             ...content,
@@ -376,6 +440,7 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
       <TimelineEditor
         items={content.timeline}
         defaultDate={content.couple.weddingDate}
+        content={content}
         onChange={(timeline) => onChange({ ...content, timeline })}
       />
     );
@@ -385,14 +450,30 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
     return (
       <>
         <section className="admin-section">
-          <label htmlFor="church-notes">Observações da igreja</label>
-          <textarea
-            id="church-notes"
-            value={content.church.notes}
-            onChange={(event) =>
-              onChange({ ...content, church: { ...content.church, notes: event.target.value } })
-            }
+          <VendorProfileCard
+            vendor={content.vendors.churchBand}
+            vendorKey="churchBand"
+            content={content}
+            onChange={onChange}
+            nameLabel="Nome da banda / grupo"
+            namePlaceholder="Ex.: Banda da Igreja, Coral São José"
           />
+          <div className="admin-panel-card admin-panel-card--nested">
+            <Field label="Observações da igreja" htmlFor="church-notes">
+              <TextArea
+                id="church-notes"
+                rows={4}
+                value={content.church.notes}
+                placeholder="Detalhes da cerimônia, equipamentos, ensaios..."
+                onChange={(event) =>
+                  onChange({
+                    ...content,
+                    church: { ...content.church, notes: event.target.value },
+                  })
+                }
+              />
+            </Field>
+          </div>
         </section>
         <MusicEditor
           label="Músicas da cerimônia"
@@ -417,22 +498,34 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
 
   if (activeTab === "cerimonial") {
     return (
-      <CeremonialEditor
-        value={content.ceremonial}
-        onChange={(ceremonial) => onChange({ ...content, ceremonial })}
-      />
+      <section className="admin-section ceremonial-tab">
+        <ModuleToolbar
+          title="Central do Cerimonial"
+          subtitle="Ficha operacional para o cerimonialista"
+          module="cerimonial"
+          content={content}
+        />
+        <CeremonialEditor
+          value={content.ceremonial}
+          onChange={(ceremonial) => onChange({ ...content, ceremonial })}
+        />
+      </section>
     );
   }
 
   if (activeTab === "contatos") {
     return (
       <section className="admin-section">
-        <h3>Contatos</h3>
+        <ModuleToolbar
+          title="Contatos"
+          subtitle="Fornecedores e responsáveis"
+          module="contatos"
+          content={content}
+        />
         {content.contacts.map((contact, index) => (
           <div key={contact.id} className="admin-row">
-            <label>
-              Função
-              <input
+            <Field label="Função">
+              <Input
                 value={contact.role}
                 onChange={(event) => {
                   const next = [...content.contacts];
@@ -440,10 +533,9 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
                   onChange({ ...content, contacts: next });
                 }}
               />
-            </label>
-            <label>
-              Nome
-              <input
+            </Field>
+            <Field label="Nome">
+              <Input
                 value={contact.name}
                 onChange={(event) => {
                   const next = [...content.contacts];
@@ -451,10 +543,9 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
                   onChange({ ...content, contacts: next });
                 }}
               />
-            </label>
-            <label>
-              Telefone
-              <input
+            </Field>
+            <Field label="Telefone">
+              <Input
                 value={contact.phone}
                 onChange={(event) => {
                   const next = [...content.contacts];
@@ -462,10 +553,9 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
                   onChange({ ...content, contacts: next });
                 }}
               />
-            </label>
-            <label>
-              E-mail
-              <input
+            </Field>
+            <Field label="E-mail">
+              <Input
                 value={contact.email}
                 onChange={(event) => {
                   const next = [...content.contacts];
@@ -473,7 +563,7 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
                   onChange({ ...content, contacts: next });
                 }}
               />
-            </label>
+            </Field>
           </div>
         ))}
         <button
@@ -498,72 +588,6 @@ export function ModuleEditor({ activeTab, content, initialLinks, onChange }: Mod
         >
           Adicionar contato
         </button>
-      </section>
-    );
-  }
-
-  if (activeTab === "financeiro") {
-    return (
-      <section className="admin-section">
-        <h3>Financeiro</h3>
-        {content.finance.suppliers.map((supplier, index) => (
-          <div key={supplier.id} className="admin-row">
-            <label>
-              Fornecedor
-              <input value={supplier.name} readOnly />
-            </label>
-            <label>
-              Total
-              <input
-                type="number"
-                min={0}
-                value={supplier.total}
-                onChange={(event) => {
-                  const next = [...content.finance.suppliers];
-                  next[index] = { ...supplier, total: Number(event.target.value) };
-                  onChange({ ...content, finance: { ...content.finance, suppliers: next } });
-                }}
-              />
-            </label>
-            <label>
-              Pago
-              <input
-                type="number"
-                min={0}
-                value={supplier.paid}
-                onChange={(event) => {
-                  const next = [...content.finance.suppliers];
-                  next[index] = { ...supplier, paid: Number(event.target.value) };
-                  onChange({ ...content, finance: { ...content.finance, suppliers: next } });
-                }}
-              />
-            </label>
-            <label>
-              Vencimento
-              <input
-                type="date"
-                value={supplier.dueDate}
-                onChange={(event) => {
-                  const next = [...content.finance.suppliers];
-                  next[index] = { ...supplier, dueDate: event.target.value };
-                  onChange({ ...content, finance: { ...content.finance, suppliers: next } });
-                }}
-              />
-            </label>
-          </div>
-        ))}
-        <label>
-          Dados bancários / PIX
-          <textarea
-            value={content.finance.bankNotes}
-            onChange={(event) =>
-              onChange({
-                ...content,
-                finance: { ...content.finance, bankNotes: event.target.value },
-              })
-            }
-          />
-        </label>
       </section>
     );
   }

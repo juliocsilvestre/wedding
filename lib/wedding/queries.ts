@@ -2,6 +2,7 @@ import "server-only";
 
 import { revalidatePath } from "next/cache";
 
+import { isDevPreview } from "@/lib/supabase/config";
 import { createServerClient } from "@/lib/supabase/server";
 import { EMPTY_WEDDING_CONTENT, WEDDING_SLUG } from "@/lib/wedding/constants";
 import { weddingContentSchema } from "@/lib/wedding/schema";
@@ -10,6 +11,10 @@ import type { WeddingContent } from "@/lib/wedding/types";
 export { WEDDING_SLUG };
 
 export async function getWeddingContent(): Promise<WeddingContent> {
+  if (isDevPreview()) {
+    return EMPTY_WEDDING_CONTENT;
+  }
+
   const supabase = await createServerClient();
   const { data: wedding, error: weddingError } = await supabase
     .from("weddings")
@@ -38,6 +43,13 @@ export async function saveWeddingContent(
   input: unknown,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
+    if (isDevPreview()) {
+      return {
+        ok: false,
+        error: "Modo visualização local: configure o Supabase para salvar dados.",
+      };
+    }
+
     const parsed = weddingContentSchema.parse(input);
     const supabase = await createServerClient();
 

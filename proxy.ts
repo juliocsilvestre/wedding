@@ -1,6 +1,8 @@
 import { createServerClient as createSupabaseServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { isDevPreview, isSupabaseConfigured } from "@/lib/supabase/config";
+
 function redirectWithCookies(
   request: NextRequest,
   response: NextResponse,
@@ -18,14 +20,18 @@ function redirectWithCookies(
 }
 
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (isDevPreview()) {
+    return NextResponse.next();
+  }
 
-  if (!url || !anonKey) {
+  if (!isSupabaseConfigured()) {
     throw new Error(
       "Supabase não configurado: defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY.",
     );
   }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
   let response = NextResponse.next({ request });
   const supabase = createSupabaseServerClient(url, anonKey, {

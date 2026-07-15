@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
+import { AccessView } from "@/components/public/access-view";
+import { PageShell } from "@/components/ui/page-shell";
 import { projectContent } from "@/lib/access/projection";
 import { resolveAccessToken } from "@/lib/access/tokens";
-import { AccessView } from "@/components/public/access-view";
-import { BrandHeader } from "@/components/ui/brand-header";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +22,8 @@ export default async function AccessPage({ params }: AccessPageProps) {
   const projection = projectContent(resolved.content, resolved.role);
 
   return (
-    <main className="shell">
-      <BrandHeader compact />
-      <section className="card">
-        <AccessView projection={projection} token={token} />
-      </section>
-    </main>
+    <PageShell width="wide" className="page--access">
+      <AccessView projection={projection} token={token} />
+    </PageShell>
   );
 }

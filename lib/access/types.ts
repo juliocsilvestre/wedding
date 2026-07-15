@@ -8,6 +8,7 @@ export type AccessProjection = {
   contacts: WeddingContent["contacts"];
   vendor?: VendorPlan & { key: VendorKey };
   ceremonial?: CeremonialProfile;
+  churchBandVendor?: VendorPlan;
 };
 
 export type ResolvedAccess = {

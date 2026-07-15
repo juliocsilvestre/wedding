@@ -29,6 +29,10 @@ npm run lint
 
 ## Publicação
 
+Guia completo em **[docs/HOSPEDAGEM.md](docs/HOSPEDAGEM.md)**.
+
+Resumo: **Vercel (grátis) + Supabase (grátis) + domínio opcional (~R$ 40/ano)**. Total dentro de R$ 50.
+
 Importe o repositório na Vercel, configure as variáveis de ambiente e publique. Após o primeiro acesso, gere os links privados no painel.
 
 ## Perfis de acesso
