@@ -279,4 +279,10 @@ export const pdfStyles = StyleSheet.create({
     fontSize: 8.5,
     fontStyle: "italic",
   },
+  link: {
+    fontSize: 9,
+    color: colors.accent,
+    textDecoration: "underline",
+    lineHeight: 1.4,
+  },
 });

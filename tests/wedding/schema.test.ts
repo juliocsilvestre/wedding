@@ -66,6 +66,43 @@ it("rejeita link musical inválido", () => {
   expect(() => weddingContentSchema.parse(input)).toThrow();
 });
 
+it("aceita playlist vazia ou URL válida nas bandas", () => {
+  const input = structuredClone(EMPTY_WEDDING_CONTENT);
+  input.vendors.band1.playlistUrl = "https://open.spotify.com/playlist/abc123";
+
+  expect(weddingContentSchema.parse(input).vendors.band1.playlistUrl).toBe(
+    "https://open.spotify.com/playlist/abc123",
+  );
+  expect(
+    weddingContentSchema.parse(EMPTY_WEDDING_CONTENT).vendors.band1.playlistUrl,
+  ).toBe("");
+});
+
+it("normaliza link do Spotify sem https", () => {
+  const input = structuredClone(EMPTY_WEDDING_CONTENT);
+  input.vendors.band1.playlistUrl = "open.spotify.com/playlist/abc123?si=xyz";
+
+  expect(weddingContentSchema.parse(input).vendors.band1.playlistUrl).toBe(
+    "https://open.spotify.com/playlist/abc123?si=xyz",
+  );
+});
+
+it("normaliza URI spotify:playlist", () => {
+  const input = structuredClone(EMPTY_WEDDING_CONTENT);
+  input.vendors.band2.playlistUrl = "spotify:playlist:abc123";
+
+  expect(weddingContentSchema.parse(input).vendors.band2.playlistUrl).toBe(
+    "https://open.spotify.com/playlist/abc123",
+  );
+});
+
+it("rejeita playlist com URL inválida", () => {
+  const input = structuredClone(EMPTY_WEDDING_CONTENT);
+  input.vendors.band2.playlistUrl = "spotify-invalido";
+
+  expect(() => weddingContentSchema.parse(input)).toThrow("Link inválido");
+});
+
 it("rejeita valores financeiros negativos", () => {
   const input = structuredClone(EMPTY_WEDDING_CONTENT);
   input.finance.suppliers[0].total = -1;

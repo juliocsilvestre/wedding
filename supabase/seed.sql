@@ -40,7 +40,8 @@ select
         "schedule": [],
         "music": [],
         "forbiddenSongs": [],
-        "instructions": ""
+        "instructions": "",
+        "playlistUrl": ""
       },
       "dj": {
         "name": "DJ da Casa",
@@ -49,7 +50,8 @@ select
         "schedule": [],
         "music": [],
         "forbiddenSongs": [],
-        "instructions": ""
+        "instructions": "",
+        "playlistUrl": ""
       },
       "band1": {
         "name": "1ª Banda",
@@ -58,7 +60,8 @@ select
         "schedule": [],
         "music": [],
         "forbiddenSongs": [],
-        "instructions": ""
+        "instructions": "",
+        "playlistUrl": ""
       },
       "band2": {
         "name": "2ª Banda",
@@ -67,7 +70,8 @@ select
         "schedule": [],
         "music": [],
         "forbiddenSongs": [],
-        "instructions": ""
+        "instructions": "",
+        "playlistUrl": ""
       }
     },
     "ceremonial": {

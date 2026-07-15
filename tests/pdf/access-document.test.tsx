@@ -121,4 +121,27 @@ describe("AccessDocument", () => {
     expect(buffer.byteLength).toBeGreaterThan(1000);
     expect(projection.timeline).toHaveLength(1);
   });
+
+  it("gera PDF da banda com playlist clicável", async () => {
+    const content: WeddingContent = {
+      ...SAMPLE_CONTENT,
+      vendors: {
+        ...SAMPLE_CONTENT.vendors,
+        band1: {
+          ...SAMPLE_CONTENT.vendors.band1,
+          name: "Banda Sunset",
+          playlistUrl: "https://open.spotify.com/playlist/test123",
+        },
+      },
+    };
+    const projection = projectContent(content, "band1");
+
+    expect(projection.vendor?.playlistUrl).toBe("https://open.spotify.com/playlist/test123");
+
+    const buffer = await renderToBuffer(
+      <AccessDocument projection={projection} generatedAt={new Date("2026-07-14T22:00:00Z")} />,
+    );
+
+    expect(buffer.byteLength).toBeGreaterThan(800);
+  });
 });

@@ -1,6 +1,15 @@
 import { z } from "zod";
 
 import type { WeddingContent } from "@/lib/wedding/types";
+import { isValidExternalUrl, normalizeExternalUrl } from "@/lib/wedding/normalize-url";
+
+const optionalUrlSchema = z
+  .string()
+  .default("")
+  .transform((value) => normalizeExternalUrl(value))
+  .refine((value) => isValidExternalUrl(value), {
+    message: "Link inválido. Cole a URL completa (ex.: https://open.spotify.com/playlist/...).",
+  });
 
 const accessRoleSchema = z.enum([
   "ceremonial",
@@ -56,7 +65,7 @@ const musicItemSchema = z.object({
   moment: z.string(),
   title: z.string(),
   artist: z.string(),
-  url: z.union([z.literal(""), z.url()]),
+  url: optionalUrlSchema,
   notes: z.string(),
   required: z.boolean(),
 });
@@ -69,6 +78,7 @@ const vendorPlanSchema = z.object({
   music: z.array(musicItemSchema),
   forbiddenSongs: z.array(z.string()),
   instructions: z.string(),
+  playlistUrl: optionalUrlSchema,
 });
 
 const ceremonialProfileSchema = z.object({

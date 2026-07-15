@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, ExternalLink, Music2 } from "lucide-react";
 
 import { CeremonialView } from "@/components/public/ceremonial-view";
 import { Timeline } from "@/components/public/timeline";
@@ -13,6 +13,33 @@ const ROLE_LABELS: Record<AccessProjection["role"], string> = {
   band1: "Banda",
   band2: "Banda",
 };
+
+function PlaylistSection({ url }: { url: string }) {
+  return (
+    <section className="public-section card playlist-card">
+      <div className="playlist-card__copy">
+        <span className="playlist-card__icon" aria-hidden="true">
+          <Music2 size={20} />
+        </span>
+        <div>
+          <h2 className="playlist-card__title">Playlist no Spotify</h2>
+          <p className="playlist-card__lead">
+            Referência completa das músicas para consulta, ensaio e execução no dia.
+          </p>
+        </div>
+      </div>
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        className="admin-button playlist-card__link"
+      >
+        <ExternalLink size={18} aria-hidden="true" />
+        Abrir playlist no Spotify
+      </a>
+    </section>
+  );
+}
 
 function MusicList({
   title,
@@ -61,6 +88,7 @@ export function AccessView({
   const roleLabel =
     projection.vendor?.name ||
     (projection.role === "ceremonial" ? ROLE_LABELS.ceremonial : ROLE_LABELS[projection.role]);
+  const playlistUrl = projection.vendor?.playlistUrl?.trim() ?? "";
 
   return (
     <div className="public-view">
@@ -71,13 +99,28 @@ export function AccessView({
           eyebrow={roleLabel}
           subtitle={formatWeddingDate(projection.couple.weddingDate)}
         />
-        <a className="admin-button access-hero__pdf" href={`/acesso/${token}/pdf`} download>
-          <Download size={18} aria-hidden="true" />
-          Baixar PDF
-        </a>
+        <div className="access-hero__actions">
+          {playlistUrl ? (
+            <a
+              className="admin-button access-hero__playlist"
+              href={playlistUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Music2 size={18} aria-hidden="true" />
+              Playlist no Spotify
+            </a>
+          ) : null}
+          <a className="admin-button access-hero__pdf" href={`/acesso/${token}/pdf`} download>
+            <Download size={18} aria-hidden="true" />
+            Baixar PDF
+          </a>
+        </div>
       </div>
 
       <div className="public-stack">
+        {playlistUrl ? <PlaylistSection url={playlistUrl} /> : null}
+
         <Timeline items={projection.timeline} />
 
         {projection.church && (

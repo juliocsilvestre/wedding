@@ -1,5 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 
+import { getPublicSiteUrl } from "@/lib/site-url";
+
 export function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
@@ -9,6 +11,5 @@ export function generateToken(): string {
 }
 
 export function buildAccessUrl(token: string): string {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  return `${base}/acesso/${token}`;
+  return `${getPublicSiteUrl()}/acesso/${token}`;
 }

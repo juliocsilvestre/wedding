@@ -4,6 +4,7 @@ import type { CeremonialProfile, MusicItem, TimelineItem } from "@/lib/wedding/t
 
 import {
   DataTable,
+  ExternalLinkBlock,
   formatTimeRange,
   hasText,
   InfoCards,
@@ -136,6 +137,11 @@ export function VendorSection({ projection }: { projection: AccessProjection }) 
           ]}
         />
         <ParagraphBlock label="Instruções gerais" text={vendor.instructions} />
+        <ExternalLinkBlock
+          label="Playlist de referência"
+          url={vendor.playlistUrl}
+          linkText="Abrir playlist no Spotify"
+        />
       </Section>
       <TimelineSection
         items={vendor.schedule}
@@ -167,6 +173,11 @@ export function ChurchSection({ projection }: { projection: AccessProjection }) 
             ]}
           />
           <ParagraphBlock label="Instruções" text={band.instructions} />
+          <ExternalLinkBlock
+            label="Playlist de referência"
+            url={band.playlistUrl}
+            linkText="Abrir playlist no Spotify"
+          />
         </Section>
       )}
       {church && (

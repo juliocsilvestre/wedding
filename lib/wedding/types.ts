@@ -33,6 +33,7 @@ export type VendorPlan = {
   music: MusicItem[];
   forbiddenSongs: string[];
   instructions: string;
+  playlistUrl: string;
 };
 
 export type CeremonialProfile = {

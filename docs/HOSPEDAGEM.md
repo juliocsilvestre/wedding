@@ -33,16 +33,20 @@ Sem domínio, o site funciona em algo como `casamento.vercel.app` — já fica a
 1. Faça push do repositório para o GitHub
 2. Acesse [vercel.com](https://vercel.com) → **Add New Project**
 3. Importe o repositório `wedding`
-4. Configure as variáveis de ambiente:
+4. Configure as variáveis de ambiente (Settings → Environment Variables):
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-NEXT_PUBLIC_SITE_URL=https://seu-dominio.com.br
+NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
+NEXT_PUBLIC_SITE_URL=https://seu-projeto.vercel.app
 ```
+
+> **Importante:** `NEXT_PUBLIC_SITE_URL` deve ser a URL pública final (com `https://`). Os links privados da aba **Links** usam esse endereço. Sem ela, a Vercel usa o domínio `.vercel.app` automaticamente, mas com domínio próprio você precisa atualizar essa variável.
 
 5. Deploy → em ~2 minutos o site está no ar
+6. Acesse `https://seu-projeto.vercel.app/admin/login` e faça login
+7. Na aba **Links**, gere um link por função (DJ, bandas, cerimonial) e copie para enviar no WhatsApp
 
 ### 3. Domínio (opcional, ~R$ 40)
 

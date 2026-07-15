@@ -44,6 +44,8 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 .page {
@@ -251,6 +253,87 @@ body {
 
 .access-hero__pdf {
   gap: 0.5rem;
+}
+
+.access-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.access-hero__pdf,
+.access-hero__playlist {
+  gap: 0.5rem;
+  min-width: min(100%, 14rem);
+}
+
+.access-hero__playlist {
+  background: #1db954;
+  border-color: #1db954;
+  color: #fff;
+}
+
+.access-hero__playlist:hover {
+  background: #1ed760;
+  border-color: #1ed760;
+  color: #fff;
+}
+
+.playlist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  border-color: rgb(29 185 84 / 22%);
+  background: linear-gradient(180deg, rgb(29 185 84 / 6%) 0%, var(--surface) 100%);
+}
+
+.playlist-card__copy {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+
+.playlist-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgb(29 185 84 / 12%);
+  color: #1a8f45;
+  flex-shrink: 0;
+}
+
+.playlist-card__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.playlist-card__lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.playlist-card__link {
+  width: 100%;
+  min-height: 3rem;
+  background: #1db954;
+  border-color: #1db954;
+  color: #fff;
+}
+
+.playlist-card__link:hover {
+  background: #1ed760;
+  border-color: #1ed760;
+  color: #fff;
 }
 
 .public-stack {
@@ -1149,31 +1232,22 @@ body {
   font-size: 0.875rem;
 }
 
-@media (max-width: 36rem) {
-  .brand {
-    flex-direction: column;
-    align-items: flex-start;
+/* Tablet e telas médias */
+@media (max-width: 48rem) {
+  .shell,
+  .shell--wide,
+  .shell--narrow {
+    width: min(100% - 1.5rem, 100%);
+    padding: 1.5rem 0 4rem;
   }
 
-  .brand--centered {
-    align-items: center;
-  }
-
-  .home-grid {
+  .music-grid,
+  .contact-grid,
+  .procession-grid {
     grid-template-columns: 1fr;
   }
 
-  .timeline-card {
-    grid-template-columns: 1fr;
-  }
-
-  .timeline-card__time {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .admin-row {
+  .photo-checklist {
     grid-template-columns: 1fr;
   }
 
@@ -1182,8 +1256,96 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celular */
+@media (max-width: 36rem) {
+  .shell,
+  .shell--wide,
+  .shell--narrow {
+    width: min(100% - 1rem, 100%);
+    padding: 1rem 0 5.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding-bottom: 1rem;
+  }
+
+  .brand--centered {
+    align-items: center;
+  }
+
+  .brand h1 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero__lead {
+    font-size: 0.9375rem;
+  }
+
+  /* Evita zoom automático no iOS ao focar campos */
+  .field input,
+  .field textarea,
+  .field select,
+  .input,
+  .textarea {
+    font-size: 16px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .admin-header .admin-button {
+    width: 100%;
+  }
+
+  .admin-tabs {
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tab {
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .admin-panel-card,
+  .admin-block {
+    padding: 1rem;
+  }
+
+  .vendor-header__title {
+    max-width: none;
+  }
+
   .module-toolbar {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .module-toolbar__intro {
+    min-width: 0;
   }
 
   .export-pdf {
@@ -1191,12 +1353,78 @@ body {
     width: 100%;
   }
 
-  .export-pdf .admin-button {
+  .export-pdf .admin-button,
+  .export-pdf .form-message {
     width: 100%;
+    max-width: none;
+    text-align: center;
+  }
+
+  .item-list__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .item-list__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .item-list__actions .admin-button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .item-list__add {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-block__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .admin-block__actions .admin-button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .admin-row {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .admin-fieldset {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-top: 1.5rem;
+    margin-inline: -1rem;
+    margin-bottom: -1rem;
+    padding: 0.875rem 1rem calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    background: rgb(255 255 255 / 96%);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgb(31 30 27 / 8%);
+  }
+
+  .admin-actions .admin-button {
+    width: 100%;
+    min-height: 3rem;
+    font-size: 1rem;
   }
 
   .ceremonial-layout {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .ceremonial-nav {
@@ -1205,6 +1433,7 @@ body {
     position: static;
     padding: 0.375rem;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .ceremonial-nav::-webkit-scrollbar {
@@ -1214,5 +1443,99 @@ body {
   .ceremonial-nav__item {
     flex-shrink: 0;
     white-space: nowrap;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .question-card {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+
+  .question-card__index {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .link-generate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .link-generate-grid .admin-button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .link-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  .link-card__url {
+    word-break: break-all;
+    font-size: 0.75rem;
+  }
+
+  .link-card .admin-button {
+    width: 100%;
+    min-height: 2.5rem;
+  }
+
+  .access-hero {
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .access-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .access-hero__pdf,
+  .access-hero__playlist,
+  .playlist-card__link {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+
+  .public-section__head h2 {
+    font-size: 1.2rem;
+  }
+
+  .timeline-card {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .timeline-card__time {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .music-grid,
+  .contact-grid,
+  .procession-grid,
+  .photo-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-stat strong {
+    font-size: 1.5rem;
+  }
+
+  .login-form button {
+    min-height: 3rem;
+    font-size: 1rem;
   }
 }

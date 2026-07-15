@@ -1,4 +1,4 @@
-import { Text, View } from "@react-pdf/renderer";
+import { Link, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
 import { pdfStyles as s } from "@/lib/pdf/theme";
@@ -100,6 +100,28 @@ export function ParagraphBlock({ label, text }: { label: string; text: string })
     <View style={{ marginBottom: 8 }}>
       <Text style={s.label}>{label}</Text>
       <Text style={s.paragraph}>{text}</Text>
+    </View>
+  );
+}
+
+export function ExternalLinkBlock({
+  label,
+  url,
+  linkText = "Abrir link",
+}: {
+  label: string;
+  url: string;
+  linkText?: string;
+}) {
+  const href = url.trim();
+  if (!href) return null;
+
+  return (
+    <View style={{ marginBottom: 8 }}>
+      <Text style={s.label}>{label}</Text>
+      <Link src={href}>
+        <Text style={s.link}>{linkText}</Text>
+      </Link>
     </View>
   );
 }

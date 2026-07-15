@@ -8,6 +8,7 @@ import { Field, Input, TextArea } from "@/components/ui/field";
 import type { AdminPdfModule } from "@/lib/access/admin-projection";
 import type { AccessLinkRecord } from "@/lib/access/links";
 import { createId } from "@/lib/wedding/id";
+import { normalizeExternalUrl } from "@/lib/wedding/normalize-url";
 import type {
   AccessRole,
   MusicItem,
@@ -36,6 +37,10 @@ const ROLE_LABELS: Record<AccessRole, string> = {
 
 function vendorPdfModule(vendorKey: VendorKey): AdminPdfModule {
   return vendorKey === "churchBand" ? "igreja" : vendorKey;
+}
+
+function isBandVendor(vendorKey: VendorKey) {
+  return vendorKey === "churchBand" || vendorKey === "band1" || vendorKey === "band2";
 }
 
 function updateVendor(
@@ -114,6 +119,24 @@ function VendorProfileCard({
             }
           />
         </Field>
+        {isBandVendor(vendorKey) && (
+          <Field label="Playlist no Spotify">
+            <Input
+              type="url"
+              value={vendor.playlistUrl}
+              placeholder="https://open.spotify.com/playlist/..."
+              onChange={(event) =>
+                onChange(updateVendor(content, vendorKey, { playlistUrl: event.target.value }))
+              }
+              onBlur={(event) => {
+                const normalized = normalizeExternalUrl(event.target.value);
+                if (normalized !== event.target.value) {
+                  onChange(updateVendor(content, vendorKey, { playlistUrl: normalized }));
+                }
+              }}
+            />
+          </Field>
+        )}
       </div>
     </div>
   );

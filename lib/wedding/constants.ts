@@ -10,6 +10,7 @@ const emptyVendorPlan = (name: string): VendorPlan => ({
   music: [],
   forbiddenSongs: [],
   instructions: "",
+  playlistUrl: "",
 });
 
 export const EMPTY_WEDDING_CONTENT: WeddingContent = {

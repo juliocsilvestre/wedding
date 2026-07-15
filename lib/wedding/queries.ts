@@ -1,6 +1,7 @@
 import "server-only";
 
 import { revalidatePath } from "next/cache";
+import { ZodError } from "zod";
 
 import { isDevPreview } from "@/lib/supabase/config";
 import { createServerClient } from "@/lib/supabase/server";
@@ -80,6 +81,10 @@ export async function saveWeddingContent(
 
     return { ok: true };
   } catch (error) {
+    if (error instanceof ZodError) {
+      return { ok: false, error: error.issues[0]?.message ?? "Dados inválidos. Revise os campos." };
+    }
+
     const message =
       error instanceof Error ? error.message : "Dados inválidos. Revise os campos.";
     return { ok: false, error: message };

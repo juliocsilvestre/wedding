@@ -1,5 +1,6 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import { NextResponse } from "next/server";
+import { ZodError } from "zod";
 
 import {
   projectAdminModule,
@@ -74,8 +75,13 @@ export async function POST(request: Request) {
 
   try {
     content = weddingContentSchema.parse(contentInput);
-  } catch {
-    return NextResponse.json({ error: "Conteúdo inválido para exportação." }, { status: 400 });
+  } catch (error) {
+    const message =
+      error instanceof ZodError
+        ? error.issues[0]?.message ?? "Conteúdo inválido para exportação."
+        : "Conteúdo inválido para exportação.";
+
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 
   const projection = projectAdminModule(content, module as AdminPdfModule);
